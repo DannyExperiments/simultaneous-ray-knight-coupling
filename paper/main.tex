@@ -1,0 +1,65 @@
+\documentclass[a4paper,11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\title[Simultaneous Ray--Knight coupling]{A simultaneous adapted Ray--Knight coupling}
+\date{29 November 2026}
+\begin{document}
+\begin{abstract}
+We answer Biskup's Question 2.15 by constructing one càdlàg family of pinned Gaussian free fields coupled to the local time of a finite wired random walk. Each field has the prescribed Gaussian marginal, the past fields are independent of future local-time increments, and a square-minus-local-time invariant holds pathwise. A fixed family of exponential clocks samples the conditional signs, and affine comparison gives a right-continuous choice using only current data.
+\end{abstract}
+\maketitle
+
+\section{Statement and inverse local time}
+In the finite wired graph of \cite[Question 2.15]{biskup}, let $\rho$ be the root, $V$ the remaining vertices, and $L_t$ the local-time vector at inverse root-local-time level $t$ for the walk started at $\rho$. Let $\Sigma$ be the Green covariance of the centered Gaussian free field pinned at $\rho$. The case $V=\varnothing$ is immediate. Otherwise the killed Dirichlet energy is positive definite on the unpinned vertices, so $Q=\Sigma^{-1}$ exists.
+
+\begin{theorem}
+On a single probability space there is a càdlàg process $h(t)$ with $h(t,\rho)=0$ such that for every deterministic $t\ge0$ its restriction to $V$ has law $N(0,\Sigma)$. For each such $t$, $\sigma(h(s):s\le t)$ is independent of $\sigma(L_{t+u}-L_t:u\ge0)$. On one event of probability one, the vector
+\[
+ \frac12(h(t)+\sqrt{2t})^2-L_t
+\]
+is constant for all $t\ge0$. Squares are coordinatewise.
+\end{theorem}
+
+In root-local-time units, the departure levels are successive sums of independent exponential holdings. The strong Markov property at returns to the root gives independent and identically distributed excursion occupation vectors, independent of these holding times. Thus $L_t|_V$ is a compound Poisson process. The strict inverse counts the entire excursion at its departure level, giving a right-continuous step process with finitely many jumps on each compact time interval. The root coordinate is $L_t(\rho)=t$ and the vector process has independent increments.
+
+Take $H\sim N(0,\Sigma)$ independent of the entire local-time process and put $a(t)=\sqrt{2t}$. Define the radius vector on $V$ by
+\[
+ R_t(x)=\sqrt{H(x)^2+2L_t(x)}.
+\]
+All coordinates are almost surely positive for all times because $V$ is finite and each $H(x)$ is a nondegenerate normal. By the fixed-time second Ray--Knight theorem \cite[Theorem 2.7]{biskup}, for every fixed $t$ the law of $R_t$ is the law of $|Z+a(t)\mathbf1|$ for $Z\sim N(0,\Sigma)$.
+
+\section{One race for all times}
+For a positive radius vector $r$ and a sign vector $s\in\{-1,1\}^V$, let $z_s=s\odot r$. At a fixed shift $a$, the conditional probability of sign $s$ given $|Z+a\mathbf1|=r$ is proportional to
+\[
+ w_s(r,a)=\exp\bigl(-\tfrac12 z_s^TQz_s+a\mathbf1^TQz_s\bigr).
+\]
+Reflection from each orthant has absolute Jacobian one, and the Gaussian density at $z_s-a\mathbf1$ contains the same remaining factor for every $s$.
+
+Draw one independent rate-one exponential $E_s$ for each sign, jointly independent of $(H,L)$. At time $t$, minimize
+\[
+ C_s(R_t,a(t))=\log E_s+\tfrac12z_s^TQz_s-a(t)\mathbf1^TQz_s .
+\]
+Among tied minima choose the smallest slope in $a$, then choose the first in a fixed order. For the selected sign $s_t$, set $h(t)|_V=s_t\odot R_t-a(t)\mathbf1$.
+
+For every deterministic $t$, conditionally on $R_t$, the variables $E_s/w_s(R_t,a(t))$ are independent exponentials of rates $w_s(R_t,a(t))$. Integrating the density of the first arrival against the remaining survival functions gives the winner's probability $w_s/\sum_j w_j$. The probability of a tie at a deterministic time is zero. Together with the radius law, the conditional sign calculation gives the required Gaussian marginal.
+
+\section{Path properties and independence}
+Between successive radius jumps the costs are finitely many affine functions of the strictly increasing continuous parameter $a(t)$. Each pair of nonidentical lines has at most one intersection. At a tied minimum the smallest slope gives a minimizing line on a right neighborhood, with the fixed secondary order resolving coincident lines. A line above the minimum at the crossing remains above on a sufficiently small right neighborhood. Therefore the selected sign is right-continuous with left limits and finitely many switches on each interval. At a radius jump the choice uses the new right-continuous radius. The preceding interval has finitely many switches, so a left limit exists there too. Thus the sign path, and hence $h$, is càdlàg.
+
+For every deterministic $t$, the fields up to $t$ are measurable with respect to the joint sigma algebra of the seeds and the local-time coordinates up to $t$. The finite minimization with its tie rule is Borel and uses only current data. The seeds are independent of the entire walk, and the local-time process has independent increments, so this joint past is independent of the future increment process.
+
+Finally, on the single event of positive initial radii, finite positive clocks and locally finite jumps, at every time and every $x\in V$,
+\[
+ \tfrac12(h(t,x)+a(t))^2-L_t(x)=\tfrac12R_t(x)^2-L_t(x)=\tfrac12H(x)^2.
+\]
+At the root both sides are zero. This proves the invariant simultaneously.
+
+\subsection*{An affine crossing}
+In one coordinate with $Q=1$ and radius $1$, take costs $C_+(a)=3-a$ and $C_-(a)=1+a$. These arise from a log-clock difference of $2$. They meet at $a=1$, or $t=1/2$. The negative sign wins for $a<1$, and the positive sign wins at the tie and to its right. The squared radius is the same for both signs.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

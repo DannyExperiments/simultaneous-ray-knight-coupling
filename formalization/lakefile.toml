@@ -1,0 +1,6 @@
+name = "simultaneous-ray-knight-coupling"
+version = "1.0.0"
+defaultTargets = ["AffineRace"]
+
+[[lean_lib]]
+name = "AffineRace"

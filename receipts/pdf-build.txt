@@ -1,0 +1,2 @@
+Tectonic 0.17 with an existing local TeX bundle and fixed SOURCE_DATE_EPOCH=1795910400. Two fresh builds produce identical bytes. All 2 A4 pages rendered and inspected. No overfull boxes or unresolved references.
+PDF SHA-256: de179e15471c6d03fc41b3e9d3c09f2f98cc4378724d47cde48f63df6b45f3fb

@@ -1,0 +1,3 @@
+'AffineRace.tied_smaller_slope_wins' depends on axioms: [propext, Quot.sound]
+'AffineRace.tied_equal_slope_identical' depends on axioms: [propext, Quot.sound]
+'AffineRace.signed_square_invariant' depends on axioms: [propext, Quot.sound]
